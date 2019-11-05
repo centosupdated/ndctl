@@ -1,12 +1,11 @@
 Name:		ndctl
-Version:	62
-Release:	2%{?dist}
+Version:	65
+Release:	1%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Group:		System Environment/Base
 Url:		https://github.com/pmem/ndctl
 Source0:	https://github.com/pmem/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Patch0:		5c67ce4-ndctl-Revert-ndctl-Create-ndctl-udev-rules-for-dirty-shutdown.patch
 
 Requires:	ndctl-libs%{?_isa} = %{version}-%{release}
 Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
@@ -22,6 +21,7 @@ BuildRequires:	pkgconfig(uuid)
 BuildRequires:	pkgconfig(json-c)
 BuildRequires:	pkgconfig(bash-completion)
 BuildRequires:	systemd
+BuildRequires:	keyutils-libs-devel
 
 %description
 Utility library for managing the "libnvdimm" subsystem.  The "libnvdimm"
@@ -88,12 +88,11 @@ control API for these devices.
 
 %prep
 %setup -q ndctl-%{version}
-%patch0 -p1
 
 %build
 echo %{version} > version
 ./autogen.sh
-%configure --disable-static --disable-silent-rules
+%configure --disable-static --disable-silent-rules --disable-asciidoctor
 make %{?_smp_mflags}
 
 %install
@@ -118,13 +117,17 @@ make check
 %{_bindir}/ndctl
 %{_mandir}/man1/ndctl*
 %{bashcompdir}/
-%{_sysconfdir}/ndctl/monitor.conf
 %{_unitdir}/ndctl-monitor.service
+%{_sysconfdir}/ndctl/keys/keys.readme
+%{_sysconfdir}/modprobe.d/nvdimm-security.conf
+
+%config(noreplace) %{_sysconfdir}/ndctl/monitor.conf
 
 %files -n daxctl
 %license util/COPYING licenses/BSD-MIT licenses/CC0
 %{_bindir}/daxctl
 %{_mandir}/man1/daxctl*
+%{_datadir}/daxctl/daxctl.conf
 
 %files -n ndctl-libs
 %doc README.md
@@ -150,6 +153,10 @@ make check
 
 
 %changelog
+* Mon Jun  3 2019 Jeff Moyer <jmoyer@redhat.com> - 65-1.el8
+- Rebase to v65.
+- Resolves: bz#1665407 bz#1634349
+
 * Tue Oct 09 2018 Jeff Moyer <jmoyer@redhat.com - 62-2.el8
 - Remove faulty udev rule
 - Resolves: bz#1637624
