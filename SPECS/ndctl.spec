@@ -1,11 +1,12 @@
 Name:		ndctl
-Version:	65
-Release:	1%{?dist}
+Version:	67
+Release:	2%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Group:		System Environment/Base
 Url:		https://github.com/pmem/ndctl
 Source0:	https://github.com/pmem/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Patch0:		modprobe-link-user-keyring-before-loadkeys.patch
 
 Requires:	ndctl-libs%{?_isa} = %{version}-%{release}
 Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
@@ -88,6 +89,7 @@ control API for these devices.
 
 %prep
 %setup -q ndctl-%{version}
+%patch0 -p1
 
 %build
 echo %{version} > version
@@ -153,6 +155,18 @@ make check
 
 
 %changelog
+* Fri Nov  1 2019 Jeff Moyer <jmoyer@redhat.com> - 67-2.el8
+- Fix up botched change to nvdimm-security.conf (Jeff Moyer)
+- Related: bz#1724531
+
+* Mon Oct 28 2019 Jeff Moyer <jmoyer@redhat.com> - 67-1.el8
+- Rebase to v67.  This brings in the following features:
+  - support for the 'security frozen' sysfs attribute
+  - support for using pmem as system ram
+  - various cleanup and bug fixes
+- Fix load-keys failure in initramfs (Jeff Moyer)
+- Resolves: bz#1724531 bz#1730673 bz#1741164 bz#1741165 bz#1749888 bz#1749889
+
 * Mon Jun  3 2019 Jeff Moyer <jmoyer@redhat.com> - 65-1.el8
 - Rebase to v65.
 - Resolves: bz#1665407 bz#1634349
