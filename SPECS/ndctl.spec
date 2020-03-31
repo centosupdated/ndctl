@@ -1,6 +1,6 @@
 Name:		ndctl
-Version:	64.1
-Release:	2%{?dist}
+Version:	65
+Release:	5%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Group:		System Environment/Base
@@ -9,6 +9,9 @@ Source0:	https://github.com/pmem/%{name}/archive/v%{version}.tar.gz#/%{name}-%{v
 Source1:	dracut-nvdimm-security.conf
 
 Patch0:		ndctl-64-disable-asciidoctor.patch
+Patch1:		ndctl-rhel7-fix-make-check.patch
+Patch2:		daxctl-remove-migrate-device-model.patch
+Patch3:		kmod-remove-space-before-semicolon-in-nvdimm-security-conf.patch
 
 Requires:	ndctl-libs%{?_isa} = %{version}-%{release}
 Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
@@ -92,6 +95,9 @@ control API for these devices.
 %prep
 %setup -q ndctl-%{version}
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 chmod +x test/monitor.sh
 
 %build
@@ -164,6 +170,35 @@ make check
 
 
 %changelog
+* Tue Sep 10 2019 Jeff Moyer <jmoyer@redhat.com> - 65.5.el7
+- Once again attempt to fix nvdimm-security.conf
+- Resolves: rhbz#1750199
+
+* Mon Aug 12 2019 Jeff Moyer <jmoyer@redhat.com> - 65.4.el7
+- Add spaces to the add_driver directive in the dracut module
+- Resolves: rhbz#1740383
+
+* Tue Aug 06 2019 Jeff Moyer <jmoyer@redhat.com> - 65.3.el7
+- modify nvdimm-security.conf touse '&&' instead of ';'
+  Without this change, the module doesn't load
+- Resolves: rhbz#1725405
+
+* Mon Jul 29 2019 Jeff Moyer <jmoyer@redhat.com> - 65.2.el7
+- Remove 'daxctl migrate-device-model' command.  We won't
+  support hot-plugging device dax into the memory hierarchy
+  on RHEL 7.
+- Resolves: rhbz#1734153
+
+* Thu Jul 25 2019 Jeff Moyer <jmoyer@redhat.com> - 65.1.el7
+- Rebase to v65
+  - clear-errors: new command to clear errors on a namespace
+  - monitor: remove the requirement of a default config
+  - sanitize-dimm: allow a zero-key for secure-erase
+  - sanitize-dimm: preserve keys after an overwrite
+  - load-keys: fix for non-TPM keys
+- Fix test harness to run against the rhel7 test kernel modules
+- Related: rhbz#1722481
+
 * Wed Mar 27 2019 Jeff Moyer <jmoyer@redhat.com> - 64.1-2
 - Fix initramfs creating by forcing installation of libnvdimm.ko
 - Related: bz#1634348

@@ -1,0 +1,6 @@
+diff -up ndctl-65/contrib/nvdimm-security.conf.orig ndctl-65/contrib/nvdimm-security.conf
+--- ndctl-65/contrib/nvdimm-security.conf.orig	2019-08-06 16:00:24.264089607 -0400
++++ ndctl-65/contrib/nvdimm-security.conf	2019-08-06 16:00:34.971125206 -0400
+@@ -1 +1 @@
+-install libnvdimm /usr/bin/ndctl load-keys ; /sbin/modprobe --ignore-install libnvdimm $CMDLINE_OPTS
++install libnvdimm /usr/bin/ndctl load-keys; /sbin/modprobe --ignore-install libnvdimm $CMDLINE_OPTS
