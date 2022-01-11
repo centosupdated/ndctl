@@ -1,6 +1,6 @@
 Name:		ndctl
 Version:	71.1
-Release:	4%{?dist}
+Release:	6%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Url:		https://github.com/pmem/ndctl
@@ -149,6 +149,14 @@ make check
 
 
 %changelog
+* Wed Dec 1 2021 Bryan Gurney <bgurney@redhat.com> - 71.1-6
+- Add gating test
+- Related: rhbz#2028152
+
+* Mon Nov 29 2021 Bryan Gurney <bgurney@redhat.com> - 71.1-5
+- Rebuild with latest json-c version
+- Related: rhbz#2023317
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 71.1-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
