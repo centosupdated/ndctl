@@ -1,6 +1,6 @@
 Name:		ndctl
 Version:	71.1
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Group:		System Environment/Base
@@ -157,6 +157,10 @@ make check
 
 
 %changelog
+* Mon Nov 29 2021 Bryan Gurney <bgurney@redhat.com> - 71.1-3.el8
+- Rebuild with latest json-c version
+- Related: bz#2021816
+
 * Thu Feb 11 2021 Jeff Moyer <jmoyer@redhat.com> - 71.1-2.el8
 - Get rid of confusing message when deleting all namespaces
 - Related: bz#1782182
