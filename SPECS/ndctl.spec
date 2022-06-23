@@ -1,13 +1,27 @@
 Name:		ndctl
 Version:	71.1
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Group:		System Environment/Base
 Url:		https://github.com/pmem/ndctl
 Source0:	https://github.com/pmem/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+
 Patch0:		modprobe-link-user-keyring-before-loadkeys.patch
-Patch1:		ndctl-skip-seed-devices-in-zero_info_block.patch
+Patch1:		fb13dfb-zero_info_block-skip-seed-devices.patch
+Patch2:		daef3a3-libndctl-Unify-adding-dimms-for-papr-and-nfit-families.patch
+Patch3:		f081f30-papr-Add-support-to-parse-save_fail-flag-for-dimm.patch
+Patch4:		fe831b5-Use-page-size-as-alignment-value.patch
+Patch5:		e086106-libndctl-papr-Fix-probe-for-papr-scm-compatible-nvdimms.patch
+Patch6:		c521093-ndctl-scrub-Stop-translating-return-values.patch
+Patch7:		4e646fa-ndctl-scrub-Reread-scrub-engine-status-at-start.patch
+Patch8:		9bd2994-ndctl-namespace-Skip-seed-namespaces-when-processing-all-namespaces.patch
+Patch9:		07011a3-ndctl-namespace-Suppress-ENXIO-when-processing-all-namespaces.patch
+Patch10:	80e0d88-namespace-action-Drop-zero-namespace-checks.patch
+Patch11:	aa99000-libndctl-papr-Add-support-for-reporting-shutdown-count.patch
+Patch12:	edcd9b7-libndctl-intel-Indicate-supported-smart-inject-types.patch
+Patch13:	9ef460e-libndctl-papr-Add-limited-support-for-inject-smart.patch
+Patch14:	6e85cac-ndtest-ack-shutdown-count-Skip-the-test-on-ndtest.patch
 
 Requires:	ndctl-libs%{?_isa} = %{version}-%{release}
 Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
@@ -89,9 +103,7 @@ control API for these devices.
 
 
 %prep
-%setup -q ndctl-%{version}
-%patch0 -p1
-%patch1 -p1
+%autosetup -p1 ndctl-%{version}
 
 %build
 echo %{version} > version
@@ -157,6 +169,12 @@ make check
 
 
 %changelog
+* Tue Jun 14 2022 Jeff Moyer <jmoyer@redhat.com> - 71.1-4.el8
+- Pull in fixes from upstream v72 and v73 (Jeff Moyer)
+  - Fix enable-namespace all reporting errors incorrectly
+  - Add support for inject-smart on papr scm
+- Related: bz#2090190 bz#1986185 bz#2040074
+
 * Mon Nov 29 2021 Bryan Gurney <bgurney@redhat.com> - 71.1-3.el8
 - Rebuild with latest json-c version
 - Related: bz#2021816
