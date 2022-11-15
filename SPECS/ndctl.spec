@@ -1,10 +1,26 @@
 Name:		ndctl
 Version:	71.1
-Release:	6%{?dist}
+Release:	7%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Url:		https://github.com/pmem/ndctl
 Source0:	https://github.com/pmem/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+
+Patch0:		fb13dfb-zero_info_block-skip-seed-devices.patch
+Patch1:		daef3a3-libndctl-Unify-adding-dimms-for-papr-and-nfit-families.patch
+Patch2:		f081f30-papr-Add-support-to-parse-save_fail-flag-for-dimm.patch
+Patch3:		fe831b5-Use-page-size-as-alignment-value.patch
+Patch4:		e086106-libndctl-papr-Fix-probe-for-papr-scm-compatible-nvdimms.patch
+Patch5:		c521093-ndctl-scrub-Stop-translating-return-values.patch
+Patch6:		4e646fa-ndctl-scrub-Reread-scrub-engine-status-at-start.patch
+Patch7:		9bd2994-ndctl-namespace-Skip-seed-namespaces-when-processing-all-namespaces.patch
+Patch8:		07011a3-ndctl-namespace-Suppress-ENXIO-when-processing-all-namespaces.patch
+Patch9:		80e0d88-namespace-action-Drop-zero-namespace-checks.patch
+Patch10:	aa99000-libndctl-papr-Add-support-for-reporting-shutdown-count.patch
+Patch11:	edcd9b7-libndctl-intel-Indicate-supported-smart-inject-types.patch
+Patch12:	9ef460e-libndctl-papr-Add-limited-support-for-inject-smart.patch
+Patch13:	6e85cac-ndtest-ack-shutdown-count-Skip-the-test-on-ndtest.patch
+
 
 Requires:	ndctl-libs%{?_isa} = %{version}-%{release}
 Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
@@ -87,7 +103,7 @@ control API for these devices.
 
 
 %prep
-%setup -q ndctl-%{version}
+%autosetup -p1 ndctl-%{version}
 
 %build
 echo %{version} > version
@@ -149,6 +165,16 @@ make check
 
 
 %changelog
+* Tue Jun 14 2022 Bryan Gurney <bgurney@redhat.com> - 71.1-7
+- Pull in fixes from upstream v72 and v73 (Jeff Moyer)
+- Fix enable-namespace all reporting errors incorrectly
+- Add support for inject-smart on papr scm
+- Related: rhbz#2040075
+- Related: rhbz#1873851
+- Related: rhbz#1880578
+- Related: rhbz#1922538
+- Related: rhbz#2087707
+
 * Wed Dec 1 2021 Bryan Gurney <bgurney@redhat.com> - 71.1-6
 - Add gating test
 - Related: rhbz#2028152
