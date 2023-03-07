@@ -1,6 +1,6 @@
 Name:		ndctl
 Version:	65
-Release:	5%{?dist}
+Release:	6%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Group:		System Environment/Base
@@ -170,6 +170,10 @@ make check
 
 
 %changelog
+* Fri Dec 18 2020 Jeff Moyer <jmoyer@redhat.com> - 65.6.el7
+- add space to install_items in dracut config file
+- Resolves: rhbz#1909233
+
 * Tue Sep 10 2019 Jeff Moyer <jmoyer@redhat.com> - 65.5.el7
 - Once again attempt to fix nvdimm-security.conf
 - Resolves: rhbz#1750199
