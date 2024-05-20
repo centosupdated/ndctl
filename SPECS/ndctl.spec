@@ -1,6 +1,6 @@
 Name:		ndctl
 Version:	71.1
-Release:	8.1%{?dist}
+Release:	8.2%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPLv2
 Url:		https://github.com/pmem/ndctl
@@ -14,6 +14,7 @@ Patch0:         elake-diff-ea014c0-3ff031d.patch
 Patch1:         elake-c5d4db-7fcbe3.patch
 # Another `git diff` patch
 Patch2:         elake-diff-bafc29a0-df411ebe.patch
+Patch3:         facebookexperimental-diff-ffc9245-40fc652.patch
 %else
 Patch0: 0003-ndctl-test-Fix-btt-expect-table-compile-warning.patch
 Patch1: 0004-ndctl-test-Cleanup-unnecessary-out-label.patch
@@ -410,6 +411,9 @@ make check
 
 
 %changelog
+* Sun May 19 2024 Anita Zhang <the.anitazha@gmail.com> - 71.1-8.2
+- Patch ffc9245..40fc652 from facebookexperimental/ndctl for hs+fb
+
 * Fri Aug 04 2023 Anita Zhang <the.anitazha@gmail.com> - 71.1-8.1
 - Sync 71.1-8 from c9 branch.
 - Patch bafc29a0..df411ebe from elake/ndctl fork for hs+fb
